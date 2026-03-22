@@ -1,0 +1,26 @@
+# Create application
+curl -X POST "http://localhost:port/api/somiod" -H "Content-Type: application/json" -d '{"res-type":"application","resource-name":"app1"}'
+
+# Create container
+curl -X POST "http://localhost:port/api/somiod/app1" -H "Content-Type: application/json" -d '{"res-type":"container","resource-name":"dispensador"}'
+
+# Create subscription (receiver must be running)
+curl -X POST "http://localhost:port/api/somiod/app1/dispensador/subs" -H "Content-Type: application/json" -d '{"res-type":"subscription","resource-name":"sub1","evt":1,"endpoint":"http://localhost:5001/receiver"}'
+
+# Create content-instance to trigger notification
+curl -X POST "http://localhost:port/api/somiod/app1/dispensador" -H "Content-Type: application/json" -d '{"res-type":"content-instance","resource-name":"ci1","content-type":"text/plain","content":"motion detected"}'
+
+# Test receiving notifications directly
+curl -X POST "http://localhost:port/api/somiod/app1/notifications" -H "Content-Type: application/xml" --data-binary @notification.xml
+
+# List saved notifications for application (shows file names and timestamps)
+curl -X GET "http://localhost:port/api/somiod/app1/notifications" -H "Accept: application/json"
+
+# Download a specific saved notification file (replace {fileName} with actual file name from list)
+curl -X GET "http://localhost:port/api/somiod/app1/notifications/{fileName}" -H "Accept: application/xml" -o notification.xml
+
+# Example flow to test end-to-end
+# 1) Start a simple HTTP receiver on port 5001 that accepts POST /receiver
+# 2) Create application/container/subscription as above
+# 3) Create content-instance to trigger notification
+# 4) Check saved XMLs with the list command and/or download the XML

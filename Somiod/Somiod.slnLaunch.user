@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Somiod\\Somiod.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SomiodWebApplication\\SomiodWebApplication.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "UtilizadorDispensador\\UtilizadorDispensador.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

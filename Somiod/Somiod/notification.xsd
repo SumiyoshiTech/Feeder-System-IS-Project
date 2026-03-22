@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="notification">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="resource" type="xs:string"/>
+				<xs:element name="event_type" type="xs:int"/>
+				<xs:element name="content" type="xs:string"/>
+				<xs:element name="timestamp" type="xs:dateTime"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

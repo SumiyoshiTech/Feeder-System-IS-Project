@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<notification>
+  <resource>ci1</resource>
+  <event_type>1</event_type>
+  <content>motion detected</content>
+  <timestamp>2025-12-20T06:27:33.6122056Z</timestamp>
+</notification>
